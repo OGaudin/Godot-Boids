@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cw2m2aeykdwy1"]
+
+[ext_resource type="Script" uid="uid://cb5ga4porqrs" path="res://boid.gd" id="1_xur1n"]
+[ext_resource type="Texture2D" uid="uid://bsmjh5smdvi7g" path="res://icon.svg" id="2_rwlh6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh1lt"]
+albedo_color = Color(0.38, 0.14819999, 0.14819999, 1)
+albedo_texture = ExtResource("2_rwlh6")
+metallic = 0.08
+metallic_specular = 0.51
+roughness = 0.47
+emission_enabled = true
+emission = Color(0.38039216, 0.14901961, 0.14901961, 1)
+emission_energy_multiplier = 1.34
+
+[sub_resource type="PrismMesh" id="PrismMesh_cjdeh"]
+material = SubResource("StandardMaterial3D_qh1lt")
+size = Vector3(0.62, 1, 0.09)
+
+[node name="Boid" type="Node3D" unique_id=1864890894]
+script = ExtResource("1_xur1n")
+
+[node name="MeshControl" type="Node3D" parent="." unique_id=1344127890]
+
+[node name="BoidMesh" type="MeshInstance3D" parent="MeshControl" unique_id=520357375]
+transform = Transform3D(-1, -8.742278e-08, 3.821371e-15, 0, -4.371139e-08, -1, 8.742278e-08, -1, 4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrismMesh_cjdeh")

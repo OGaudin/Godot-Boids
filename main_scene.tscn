@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://banjig8ftv453"]
+
+[ext_resource type="PackedScene" uid="uid://uxhshbey4kvq" path="res://boids.tscn" id="1_0f027"]
+[ext_resource type="Script" uid="uid://bn58h2bgcjm46" path="res://boids_camera.gd" id="2_2c62f"]
+[ext_resource type="Texture2D" uid="uid://bsmjh5smdvi7g" path="res://icon.svg" id="2_gyfs4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2c62f"]
+transparency = 1
+albedo_color = Color(0.66, 0.66, 0.66, 0.1764706)
+albedo_texture = ExtResource("2_gyfs4")
+metallic = 0.68
+metallic_specular = 0.58
+roughness = 0.27
+ao_enabled = true
+ao_light_affect = 0.34
+subsurf_scatter_enabled = true
+subsurf_scatter_strength = 0.14
+
+[sub_resource type="SphereMesh" id="SphereMesh_gyfs4"]
+material = SubResource("StandardMaterial3D_2c62f")
+flip_faces = true
+radius = 25.0
+height = 50.0
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_d5x1h"]
+panorama = ExtResource("2_gyfs4")
+energy_multiplier = 0.1
+
+[sub_resource type="Sky" id="Sky_8mm7a"]
+sky_material = SubResource("PanoramaSkyMaterial_d5x1h")
+
+[sub_resource type="Environment" id="Environment_2c62f"]
+background_mode = 2
+background_color = Color(0.11295756, 0.15723467, 0.26969004, 1)
+background_energy_multiplier = 0.11
+sky = SubResource("Sky_8mm7a")
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gyfs4"]
+albedo_texture = ExtResource("2_gyfs4")
+metallic = 0.12
+metallic_specular = 0.43
+roughness = 0.34
+emission_enabled = true
+emission_energy_multiplier = 0.1
+emission_texture = ExtResource("2_gyfs4")
+
+[sub_resource type="SphereMesh" id="SphereMesh_d5x1h"]
+material = SubResource("StandardMaterial3D_gyfs4")
+radius = 1.0
+height = 2.0
+
+[node name="MainScene" type="Node3D" unique_id=1432609347]
+
+[node name="Boids" parent="." unique_id=1596072997 node_paths=PackedStringArray("obstacles") instance=ExtResource("1_0f027")]
+obstacles = NodePath("../Obstacles")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1788292133]
+transform = Transform3D(1, 0, 0, 0, 0.8709824, 0.49131423, 0, -0.49131423, 0.8709824, 0, 2.9792266, 4.8781996)
+light_energy = 0.2
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=133957869]
+visible = false
+light_color = Color(0.99999994, 0.89987415, 0.77878135, 1)
+light_energy = 6.915
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=757580290]
+mesh = SubResource("SphereMesh_gyfs4")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1785162091]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1101223244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42.478867)
+environment = SubResource("Environment_2c62f")
+script = ExtResource("2_2c62f")
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=1574005253]
+
+[node name="Obstacle" type="MeshInstance3D" parent="Obstacles" unique_id=288518519]
+transform = Transform3D(0.061362155, 0, -0.99811554, 0, 1, 0, 0.99811554, 0, 0.061362155, 0, 0, 0)
+mesh = SubResource("SphereMesh_d5x1h")
+
+[node name="Obstacle2" type="MeshInstance3D" parent="Obstacles" unique_id=707634217]
+transform = Transform3D(0.67728996, 0, 0.4066673, 0, 0.78999996, 0, -0.4066673, 0, 0.67728996, -0.33661985, -7.9910564, -1.4008312)
+mesh = SubResource("SphereMesh_d5x1h")
+
+[node name="Obstacle3" type="MeshInstance3D" parent="Obstacles" unique_id=2086589839]
+transform = Transform3D(-1.4164627, 0, -1.1187752, 0, 1.805, 0, 1.1187752, 0, -1.4164627, -8.225533, -7.9910564, 7.4224167)
+mesh = SubResource("SphereMesh_d5x1h")
+
+[node name="Obstacle4" type="MeshInstance3D" parent="Obstacles" unique_id=817492807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.023033, 12.507288, 7.4224167)
+mesh = SubResource("SphereMesh_d5x1h")
+
+[node name="Obstacle5" type="MeshInstance3D" parent="Obstacles" unique_id=1626092794]
+transform = Transform3D(-0.6387909, 0, 0.46480757, 0, 0.78999996, 0, -0.46480757, 0, -0.6387909, -4.023033, 12.507288, -11.984653)
+mesh = SubResource("SphereMesh_d5x1h")
+
+[node name="Obstacle6" type="MeshInstance3D" parent="Obstacles" unique_id=2399062]
+transform = Transform3D(1.0246468, 0, -1.4859757, 0, 1.805, 0, 1.4859757, 0, 1.0246468, -13.3162365, 12.507288, -11.984653)
+mesh = SubResource("SphereMesh_d5x1h")
